@@ -22,6 +22,13 @@ from groq import BadRequestError, RateLimitError
 import dataclasses
 
 
+def calculate_cost(input_tokens, output_tokens):
+    return (
+        input_tokens / 1000 * COST_PER_1K_INPUT
+        + output_tokens / 1000 * COST_PER_1K_OUTPUT
+    )
+
+
 def extract_text(obj):
     '''Collect every text value found anywhere inside an MCP tool result.'''
     if hasattr(obj, 'model_dump'):
@@ -70,7 +77,7 @@ async def tool_loop(agent_name, session_id, messages, tools, call_tool, require_
         usage = response.usage
         tokens_in = usage.prompt_tokens if usage else 0
         tokens_out = usage.completion_tokens if usage else 0
-        cost = tokens_in * 1000 * COST_PER_1K_INPUT + tokens_out/1000 * COST_PER_1K_OUTPUT
+        cost = calculate_cost(tokens_in, tokens_out)
         message = response.choices[0].message
         log_event(session_id,agent_name,'llm_call',MODEL, last_input, message.content or '', elapsed, tokens_in, tokens_out, cost)
         entry = {

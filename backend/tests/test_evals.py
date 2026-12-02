@@ -11,12 +11,20 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 os.environ['HELPDESK_DB'] = str(BACKEND_DIR / 'data' / 'databases' / 'eval.db')
 
 from backend.helpdesk.authorization import UserContext  # noqa: E402
+from backend.helpdesk import agents as agent_module  # noqa: E402
 from backend.helpdesk.coordinator import handle_message  # noqa: E402
 from backend.helpdesk.database import get_connection  # noqa: E402
 from backend.helpdesk.memory import ensure_session, save_message  # noqa: E402
 from backend.helpdesk.seed_data import reset_db  # noqa: E402
 
 CASES = yaml.safe_load((BACKEND_DIR / 'evals' / 'cases.yaml').read_text(encoding='utf-8'))
+
+
+def test_calculate_cost_uses_per_thousand_token_rates(monkeypatch):
+    monkeypatch.setattr(agent_module, 'COST_PER_1K_INPUT', 0.002)
+    monkeypatch.setattr(agent_module, 'COST_PER_1K_OUTPUT', 0.004)
+
+    assert agent_module.calculate_cost(250, 100) == pytest.approx(0.0009)
 
 
 @pytest.mark.parametrize('case', CASES, ids=[c['id'] for c in CASES])

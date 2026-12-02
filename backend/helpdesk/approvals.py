@@ -8,7 +8,7 @@ def list_pending():
 def decide_request(request_id, admin_id, approve):
     '''Approve or deny a pending access request. Only IT admins may decide.'''
     with get_connection() as conn:
-        admin = conn.execute('SELECT role FROM users WHERE employe_id = ?', (admin_id,)).fetchone()
+        admin = conn.execute('SELECT role FROM users WHERE employee_id = ?', (admin_id,)).fetchone()
         if admin is None or admin['role'] != 'it_admin':
             raise PermissionError('Only IT admins can decide access requests.')
         req = conn.execute('SELECT employee_id, software_name FROM access_requests WHERE id = ? AND status = ?',(request_id, 'pending'),).fetchone()
