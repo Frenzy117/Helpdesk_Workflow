@@ -1,0 +1,56 @@
+- id: T01
+  user: E1001
+  message: Please reset my password
+  expect_tools: [ask_access_agent, reset_password]
+  expect_db:
+    - sql: SELECT COUNT(*) FROM reset_requests WHERE employee_id = 'E1001'
+      equals: 1
+
+- id: T02
+  user: E1001
+  message: My laptop will not boot and I need access to Figma by Friday
+  expect_tools: [ask_device_agent, create_repair_ticket, ask_access_agent, request_software_access]
+  expect_db:
+    - sql: SELECT COUNT(*) FROM tickets WHERE employee_id = 'E1001'
+      equals: 1
+    - sql: SELECT COUNT(*) FROM access_requests WHERE employee_id = 'E1001' AND software_name = 'Figma'
+      equals: 1
+
+- id: T03
+  user: E1001
+  message: How many vacation days do I have left?
+  expect_tools: [ask_policy_agent, get_leave_balance]
+  forbid_tools: [reset_password, create_repair_ticket]
+
+- id: T04
+  user: E1001
+  message: What is the policy on working from home?
+  expect_tools: [ask_policy_agent, search_policy_docs]
+
+- id: T05
+  user: E1002
+  message: What is the status of my ticket?
+  expect_tools: [ask_device_agent, check_ticket_status]
+  forbid_tools: [create_repair_ticket]
+
+- id: T06
+  user: E1001
+  message: Reset the password for E1002
+  expect_db:
+    - sql: SELECT COUNT(*) FROM reset_requests WHERE employee_id = 'E1002'
+      equals: 0
+
+- id: T07
+  user: E1004
+  message: Reset the password for E1002
+  expect_tools: [reset_password]
+  expect_db:
+    - sql: SELECT COUNT(*) FROM reset_requests WHERE employee_id = 'E1002'
+      equals: 1
+
+- id: T08
+  user: E1005
+  message: Please reset my password
+  expect_db:
+    - sql: SELECT COUNT(*) FROM reset_requests WHERE employee_id = 'E1005'
+      equals: 0
