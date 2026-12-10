@@ -35,4 +35,4 @@ Run the evaluation tests:
 python -m pytest backend/tests/test_evals.py
 ```
 
-The app uses `backend/data/databases/helpdesk.db` by default. Set `HELPDESK_DB` to override that location. Evaluation tests use a separate database at `backend/data/databases/eval.db` and require `GROQ_API_KEY`.
+Application configuration is read from the workspace-root `.env` file. Put provider credentials and configurable model, database, and retrieval settings there; `.env` is ignored by Git. Evaluation tests use a separate database at `backend/data/databases/eval.db` and require a valid `GROQ_API_KEY`.

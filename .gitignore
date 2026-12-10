@@ -1,2 +1,6 @@
-__pycache__/
+w__pycache__/
 *.py[cod]
+.env
+/data/
+/backend/data/chunks.jsonl
+/backend/data/local_embeddings.npz

@@ -1,0 +1,75 @@
+# A result counts as relevant when its section path contains ANY of the expect_any strings.
+# Write expectations BEFORE you look at retrieval results, and extend this file to 30 or more questions.
+
+- id: Q01
+  question: How long does a harassment investigation take?
+  expect_any:
+    - 'Anti-Harassment & Workplace Respect Policy > Investigation Process'
+    - 'Anti-Harassment & Workplace Respect Policy > Extended FAQ'
+
+- id: Q02
+  question: How soon is my complaint resolved?
+  expect_any:
+    - 'Equal Opportunity Employment Policy > Reporting and Handling Complaints > Timelines'
+    - 'Employee Grievance & Disciplinary Policy > FAQ Section'
+    - 'Anti-Harassment & Workplace Respect Policy > Investigation Process'
+
+- id: Q03
+  question: How long must I work here before requesting flexible work?
+  expect_any:
+    - 'Flexible Work Arrangements Policy > Eligibility Criteria and Approval Process > Eligibility Criteria'
+
+- id: Q04
+  question: Can I ask for a flexible schedule during my first month?
+  expect_any:
+    - 'Flexible Work Arrangements Policy > Eligibility Criteria and Approval Process > Eligibility Criteria'
+
+- id: Q05
+  question: How long is the trial period for a flexible work arrangement?
+  expect_any:
+    - 'Flexible Work Arrangements Policy'
+
+- id: Q06
+  question: What counts as part-time work?
+  expect_any:
+    - 'Flexible Work Arrangements Policy'
+
+- id: Q07
+  question: Who gives the final approval for a flexible work request?
+  expect_any:
+    - 'Flexible Work Arrangements Policy'
+
+- id: Q08
+  question: Can I report harassment anonymously?
+  expect_any:
+    - 'Anti-Harassment & Workplace Respect Policy'
+    - 'Whistleblowing & Ethics Reporting Policy'
+
+- id: Q09
+  question: Within how many days must a data subject access request be fulfilled?
+  expect_any:
+    - 'Data Privacy & GDPR Policy > DSAR/Request Handling Process'
+
+- id: Q10
+  question: When must complaints be acknowledged?
+  expect_any:
+    - 'Equal Opportunity Employment Policy > Reporting and Handling Complaints > Timelines'
+
+- id: Q11
+  question: How long does the grievance process take?
+  expect_any:
+    - 'Employee Grievance & Disciplinary Policy'
+
+- id: Q12
+  question: Where can I raise an ethics concern?
+  expect_any:
+    - 'Whistleblowing & Ethics Reporting Policy > Reporting Channels'
+    - 'Code of Conduct & Ethics Policy > Reporting Concerns and Whistleblower Protections'
+
+- id: Q13
+  question: What is the ethics hotline number?
+  answerable: false
+
+- id: Q14
+  question: What is the company share price today?
+  answerable: false

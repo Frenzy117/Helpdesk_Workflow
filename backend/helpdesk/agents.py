@@ -12,10 +12,10 @@ from .authorization import authorize
 from .database import BASE_DIR
 from .observability import log_event
 
-MODEL = os.getenv('MODEL','openai/gpt-oss-120b')
+MODEL = os.environ['MODEL']
 MAX_STEPS = 6
-COST_PER_1K_INPUT = float(os.getenv('COST_PER_1K_INPUT','0'))
-COST_PER_1K_OUTPUT = float(os.getenv('COST_PER_1K_OUTPUT','0'))
+COST_PER_1K_INPUT = float(os.environ['COST_PER_1K_INPUT'])
+COST_PER_1K_OUTPUT = float(os.environ['COST_PER_1K_OUTPUT'])
 
 from groq import BadRequestError, RateLimitError
 
@@ -64,7 +64,7 @@ async def chat_with_retry(client, **kwargs):
 
 async def tool_loop(agent_name, session_id, messages, tools, call_tool, require_tool=False):
     '''Ask the model, run requested tools, repeat until it answers in plain text.'''
-    client = AsyncGroq()
+    client = AsyncGroq(api_key=os.environ['GROQ_API_KEY'])
     last_input = messages[-1]['content']
     for step in range(MAX_STEPS):
         started = time.perf_counter()

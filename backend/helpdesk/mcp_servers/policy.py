@@ -1,6 +1,8 @@
 from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
+import json
+from ...retrieval import search
 
 from ..database import DATA_DIR, get_connection
 
@@ -23,19 +25,15 @@ def load_chunks():
     return chunks
 
 @mcp.tool()
-def search_policy_docs(query: str) -> dict:
-    '''Search company policy documents (remote work, leave, IT Security) and return the best matching practices.'''
-    words = {w.strip('.,?!').lower() for w in query.split()} - STOP_WORDS
-    scored = []
-    for doc, text in load_chunks():
-        lowered = text.lower()
-        score = sum(1 for w in words if w and w in lowered)
-        if score:
-            scored.append((score,doc,text))
-    scored.sort(reverse=True)
-    if not scored:
-        return {'success': False, 'error': 'No matching policy passage found.'}
-    return {'success': True, 'results': [{'document': d, 'passage': t} for _, d, t in scored[:3]]}
+def search_policy_docs(query: str) -> str:
+    '''Search company policy documents and return the best matching passages with their source policy and section.
+    A passage with has_placeholder set to true contains an unfilled value, so treat that detail as unavailable.'''
+    results = search(query, k=5)
+    if not results:
+        return json.dumps({'success': False, 'error': 'No matching policy passage found.'})
+    return json.dumps({'success': True, 'results': [
+        {'source': r['section'], 'passage': r['text'], 'score': r['score'],
+         'has_placeholder': r['has_placeholder']} for r in results]})
 
 @mcp.tool()
 def get_leave_balance(employee_id: str) -> dict:

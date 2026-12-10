@@ -6,7 +6,10 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = BASE_DIR / 'data'
 DATABASE_DIR = DATA_DIR / 'databases'
-DB_PATH = os.getenv('HELPDESK_DB', str(DATABASE_DIR / 'helpdesk.db'))
+DB_PATH = Path(os.environ['HELPDESK_DB'])
+if not DB_PATH.is_absolute():
+    DB_PATH = BASE_DIR.parent / DB_PATH
+DB_PATH = str(DB_PATH)
 
 
 @contextmanager
