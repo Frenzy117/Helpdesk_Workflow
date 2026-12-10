@@ -6,9 +6,6 @@ Everything runs on synthetic data with free-tier services, so anyone can run it 
 
 > **Status:** working prototype. Structured answers, a human-escalation path, and a Claude backend comparison are on the [roadmap](#roadmap).
 
-<!-- TODO: add a short demo video link and 2 or 3 screenshots (crop browser tabs and bookmarks before committing) -->
-<!-- Demo video: TODO -->
-<!-- ![Chat](docs/images/chat.png) ![Approvals](docs/images/approvals.png) ![Dashboard](docs/images/dashboard.png) -->
 
 ## What it does
 
@@ -262,5 +259,3 @@ backend/
 
 - Policy documents come from the Kaggle dataset [HR Corporate Data (Bilingual EN/PL, Bronze Layer)](https://www.kaggle.com/datasets/beatafaron/hr-corporate-data-bilingual-enpl-bronze-layer). The dataset is downloaded at setup time and is not redistributed in this repository. Check its license on Kaggle.
 - All employee, device, and ticket data is synthetic.
-
-**License:** _TODO: add a LICENSE file and state it here._
