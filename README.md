@@ -147,6 +147,7 @@ python eval_retrieval.py --backends keyword,local,databricks --include-all
 | local | 0.58 | 0.75 | 0.68 |
 | databricks | 0.67 | 0.92 | 0.78 |
 
+## 12 Questions
 | # | Question | Keyword | Local | Databricks |
 |---|---|---|---|--|
 | 01 | How long does a harassment investigation take? | 1 | 1 | 1|
@@ -154,6 +155,13 @@ python eval_retrieval.py --backends keyword,local,databricks --include-all
 | 03 | How long must I work here before requesting flexible work | - | 1 | 2 |
 | 04 | Can I ask for a flexible schedule during my first month? |2 |5| - |
 | 05 | How long is the trial period for a flexible work arrange |1 | 1 |1 |
+| 06 | What counts as part-time work? | 1 | 1 | 1 |
+| 07 | Who gives the final approval for a flexible work request | 1 | 1 | 1 |
+| 08 | Can I report harassment anonymously? | 1 | 1 | 1 |
+| 09 | Within how many days must a data subject access request | - | 2 | 2 |
+| 10 | When must complaints be acknowledged? | 2 | - | 1 |
+| 11 | How long does the grievance process take? | 1 | 1 | 1 |
+| 12 | Where can I raise an ethics concern? | 4 | - | 3 |
 
 ## Quickstart
 
