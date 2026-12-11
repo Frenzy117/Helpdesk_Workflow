@@ -208,9 +208,9 @@ RETRIEVAL_BACKEND=local
 ### Prepare the data
 
 ```bash
-python seed_data.py        # creates helpdesk.db with synthetic employees, devices, tickets
-python ingest.py           # downloads the policy corpus and writes data/chunks.jsonl
-python verify_chunks.py    # checks the chunks
+python -m helpdesk.seed_data     # creates the database with synthetic employees, devices, tickets
+python ingest_docs.py            # downloads the policy corpus and writes the chunks file
+python verify_chunks.py          # checks the chunks
 ```
 
 ### Run
@@ -245,15 +245,22 @@ A terminal chat is also available with `python cli.py E1001`.
 ## Project structure
 
 ```text
-backend/
-  agents.py  coordinator.py  cli.py  app.py
-  auth.py  redaction.py  observability.py  memory.py  approvals.py
-  access_mcp_server.py  device_mcp_server.py  policy_mcp_server.py
-  retrieval.py  chunk_docs.py  ingest.py  verify_chunks.py  embed.py  search_test.py
-  eval_retrieval.py  test_evals.py  conftest.py
-  schema.sql  database.py  seed_data.py
-  evals/
-    cases.yaml  retrieval_questions.yaml
+Helpdesk_Workflow/
+  README.md  LICENSE  requirements.txt  .env.example
+  docs/images/
+  backend/
+    app.py  cli.py
+    retrieval.py  embed.py
+    chunk_docs.py  ingest_docs.py  verify_chunks.py
+    eval_retrieval.py  search_test.py
+    helpdesk/
+      agents.py  coordinator.py  authorization.py  approvals.py
+      memory.py  observability.py  redaction.py
+      database.py  seed_data.py  delete_db.py
+      mcp_servers/  access.py  device.py  policy.py
+    data/  schema.sql  policies/  queries/
+    evals/  cases.yaml  retrieval_questions.yaml
+    tests/  test_evals.py  test_retrieval.py
 ```
 
 ## Limitations
