@@ -6,6 +6,19 @@ Everything runs on synthetic data with free-tier services, so anyone can run it 
 
 > **Status:** working prototype. Structured answers, a human-escalation path, and a Claude backend comparison are on the [roadmap](#roadmap).
 
+## App overview
+
+### Policy-aware helpdesk chat
+
+![Helpdesk chat showing device, software access, and policy questions](docs/images/helpdesk-chat.png)
+
+### Human approval queue
+
+![IT admin approval queue](docs/images/approval-queue.png)
+
+### Usage and observability dashboard
+
+![Model usage, tool usage, and recent events dashboard](docs/images/observability-dashboard.png)
 
 ## What it does
 
