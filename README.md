@@ -166,12 +166,12 @@ python eval_retrieval.py --backends keyword,local,databricks --include-all
 ### Install
 
 ```bash
-git clone <your-repo-url>
-cd <your-repo-folder>/backend
+git clone https://github.com/Frenzy117/Helpdesk_Workflow.git
+cd Helpdesk_Workflow
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv/Scripts/Activate.ps1
-
 pip install -r requirements.txt
+cd backend
 ```
 
 ### Configure
