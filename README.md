@@ -143,7 +143,7 @@ pytest -v
 
 | Suite | Cases | Passed | Notes |
 |---|---|---|---|
-| Agent evals | 12 tests (8 end-to-end agent cases plus 4 unit and regression tests) | 8 | Includes security cases |
+| Agent evals | 12 tests (8 end-to-end agent cases plus 4 unit and regression tests) | 12 | Includes security cases |
 
 ### Retrieval evals (`eval_retrieval.py`, `evals/retrieval_questions.yaml`)
 
