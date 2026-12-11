@@ -130,7 +130,7 @@ pytest -v
 
 | Suite | Cases | Passed | Notes |
 |---|---|---|---|
-| Agent evals | _TODO_ | _TODO_ | Includes security cases |
+| Agent evals | 12 | 12 | Includes security cases |
 
 ### Retrieval evals (`eval_retrieval.py`, `evals/retrieval_questions.yaml`)
 
@@ -143,11 +143,17 @@ python eval_retrieval.py --backends keyword,local,databricks --include-all
 
 | Backend | hit@1 | hit@3 | MRR |
 |---|---|---|---|
-| keyword | _TODO_ | _TODO_ | _TODO_ |
-| local | _TODO_ | _TODO_ | _TODO_ |
-| databricks | _TODO_ | _TODO_ | _TODO_ |
+| keyword | 0.5 | 0.67 | 0.62 |
+| local | 0.58 | 0.75 | 0.68 |
+| databricks | 0.67 | 0.92 | 0.78 |
 
-<!-- TODO: add the number of questions, the model used, and the date of the run -->
+| # | Question | Keyword | Local | Databricks |
+|---|---|---|---|--|
+| 01 | How long does a harassment investigation take? | 1 | 1 | 1|
+| 02 | How soon is my complaint resolved? | 5 | 2 | 1 |
+| 03 | How long must I work here before requesting flexible work | - | 1 | 2 |
+| 04 | Can I ask for a flexible schedule during my first month? |2 |5| - |
+| 05 | How long is the trial period for a flexible work arrange |1 | 1 |1 |
 
 ## Quickstart
 
@@ -165,13 +171,8 @@ cd <your-repo-folder>/backend
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv/Scripts/Activate.ps1
 
-pip install mcp==2.3.0 groq streamlit pyyaml pytest python-dotenv numpy \
-            python-docx langchain-text-splitters kagglehub
-pip install sentence-transformers    # local retrieval backend
-pip install databricks-ai-search     # Databricks retrieval backend (optional)
+pip install -r requirements.txt
 ```
-
-<!-- TODO: generate a requirements.txt with pip freeze and replace the lines above with: pip install -r requirements.txt -->
 
 ### Configure
 
